@@ -1,0 +1,63 @@
+@host = http://localhost:3000
+@symbol = BTCUSDT
+@convert = USD
+@from = 1609459200
+@to = 1609545600
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+### TradingView Config
+GET {{host}}/tv/config
+Accept: application/json
+
+### TradingView Symbols
+GET {{host}}/tv/symbols?symbol={{symbol}}
+Accept: application/json
+
+### TradingView History (OHLCV stub)
+# Ganti nilai from/to sesuai kebutuhan (epoch detik)
+GET {{host}}/tv/history?symbol={{symbol}}&resolution=60&from={{from}}&to={{to}}
+Accept: application/json
+
+### TradingView Server Time
+GET {{host}}/tv/time
+Accept: application/json
+
+### CMC: Cryptocurrency Listings Latest
+GET {{host}}/cmc/cryptocurrency/listings/latest?start=1&limit=5&convert={{convert}}
+Accept: application/json
+
+### CMC: Cryptocurrency Quotes Latest (bundle symbols)
+GET {{host}}/cmc/cryptocurrency/quotes/latest?symbol=BTC,ETH,BNB&convert={{convert}}
+Accept: application/json
+
+### CMC: Cryptocurrency Info
+GET {{host}}/cmc/cryptocurrency/info?symbol=BTC
+Accept: application/json
+
+### CMC: Cryptocurrency Map
+GET {{host}}/cmc/cryptocurrency/map?listing_status=active
+Accept: application/json
+
+### CMC: Global Metrics Quotes Latest
+GET {{host}}/cmc/global-metrics/quotes/latest?convert={{convert}}
+Accept: application/json
+
+### CMC: Tools Price Conversion
+GET {{host}}/cmc/tools/price-conversion?amount=1&symbol=BTC&convert={{convert}}
+Accept: application/json
+
+### CMC: Fiat Map
+GET {{host}}/cmc/fiat/map
+Accept: application/json
+
+### (Optional) Direct CMC Sandbox: Listings Latest
+# Isi API key jika ingin memanggil langsung ke CMC (melewati backend)
+@CMC_BASE = https://sandbox-api.coinmarketcap.com
+@CMC_API_KEY = 
+
+GET {{CMC_BASE}}/v1/cryptocurrency/listings/latest?start=1&limit=5&convert={{convert}}
+Accept: application/json
+X-CMC_PRO_API_KEY: {{CMC_API_KEY}}
